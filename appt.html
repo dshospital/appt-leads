@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Offers</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .offers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .offer-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .offer-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .offer-details {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        .offer-title {
+            font-size: 1.5em;
+            color: #004a7c;
+            margin-bottom: 5px;
+        }
+
+        .offer-info {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .offer-info .highlight {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .offer-price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-top: 10px;
+        }
+
+        .offer-price .currency {
+            font-size: 0.5em;
+            font-weight: normal;
+        }
+
+        .offer-actions {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-details {
+            background-color: #f3f3f3;
+            color: #004a7c;
+        }
+
+        .btn-details:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-reserve {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-reserve:hover {
+            background-color: #218838;
+        }
+
+        .offer-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .offer-popup-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        .popup-close-btn {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .popup-close-btn:hover {
+            color: #333;
+        }
+
+        .popup-inner-content {
+            margin-top: 20px;
+        }
+
+        .popup-inner-content h2 {
+            font-size: 1.8em;
+            color: #004a7c;
+            margin-bottom: 15px;
+        }
+        
+        .popup-inner-content p {
+            font-size: 1.1em;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .popup-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #004a7c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        .popup-form button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .offer-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="offers-container">
+
+        <!-- Offer Card 1:  باقة أسنان الاطفال الفضية  -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-05-1-scaled.jpg" alt="باقة اسنان الأطفال الفضية ">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">اسنان الأطفال</h3>
+                <p class="offer-info">  <span class="highlight"></span> الباقة الفضية</p>
+                <div class="offer-price">
+                    <span class="price-value">95</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="kidney-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة أسنان الاطفال الفضية">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 2: اسنان الأطفال الذهبية -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-06-scaled.jpg" alt="باقة اسنان الأطفال الذهبية">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">اسنان الاطفال</h3>
+                <p class="offer-info">  <span class="highlight"></span> الباقة الذهبية</p>
+                <div class="offer-price">
+                    <span class="price-value">295</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="rheumatism-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة اسنان الأطفال الذهبية">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 3: باقة تنظيف اسنان + حشو ليزر  -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-02-scaled.jpg" alt="باقة تنظيف اسنان + حشو ليزر">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">تنظيف اسنان + حشو ليزر </h3>
+                <p class="offer-info">  <span class="highlight"></span> باقة التنظيف مع الحشو</p>
+                <div class="offer-price">
+                    <span class="price-value">195</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="liver-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة تنظيف اسنان + حشو ليزر">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 4 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-03-scaled.jpg" alt="باقة تقويم الاسنان">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">باقة تقويم الاسنان </h3>
+                <p class="offer-info">  <span class="highlight"></span> تقويم معدني امريكي دفعة اولى تبدأ من</p>
+                <div class="offer-price">
+                    <span class="price-value">695</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="general-health-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة تقويم الاسنان">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 5 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-04-scaled.jpg" alt="باقة تقويم الاسنان شفاف">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">باقة تقويم الاسنان شفاف</h3>
+                <p class="offer-info">  <span class="highlight"></span> تقويم شفاف دفعة اولى تبدأ من</p>
+                <div class="offer-price">
+                    <span class="price-value">695</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="vitamins-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة تقويم الاسنان شفاف">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 6 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/08/عروض-المتجر-اليوم-الوطني-01-scaled.jpg" alt="باقة تنظيف الأسنان">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">باقة تنظيف الأسنان</h3>
+                <p class="offer-info">  <span class="highlight"></span> استعيدي بريق ابتسامتك</p>
+                <div class="offer-price">
+                    <span class="price-value">95</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="thyroid-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة تنظيف الأسنان">حجز الآن</button>
+            </div>
+        </div>
+
+        <!-- Offer Card 7 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/09/HandWrist1.jpg" alt="فحوصات صحة العظام">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">صحة العظام</h3>
+                <p class="offer-info">تحتوي على <span class="highlight">6</span> تحاليل + كشفية</p>
+                <div class="offer-price">
+                    <span class="price-value">695</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="bone-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة صحة العظام">حجز الآن</button>
+            </div>
+        </div>
+        
+        <!-- Offer Card 8 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/09/9c3f1efd-0964-4def-b136-0b195cacfdf0.png" alt="باقة صحة البروستاتا">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">باقة صحة البروستاتا</h3>
+                <p class="offer-info">تحتوي على <span class="highlight">8</span> تحاليل + كشفية</p>
+                <div class="offer-price">
+                    <span class="price-value">395</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="heart-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة صحة البروستاتا">حجز الآن</button>
+            </div>
+        </div>
+        
+        <!-- Offer Card 9 -->
+        <div class="offer-card">
+            <div class="offer-image">
+                <img src="https://daralshefa.com.sa/wp-content/uploads/2025/06/بروستاتا.jpg" alt="فحص السكري">
+            </div>
+            <div class="offer-details">
+                <h3 class="offer-title">السكري</h3>
+                <p class="offer-info">تحتوي على <span class="highlight">7</span> تحاليل + كشفية</p>
+                <div class="offer-price">
+                    <span class="price-value">295</span> <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button class="btn btn-details" data-popup-id="diabetes-popup">تفاصيل الباقة</button>
+                <button class="btn btn-reserve" data-offer-name="باقة السكري">حجز الآن</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Popup Section -->
+    <!-- Details Popups -->
+    <div id="kidney-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>تفاصيل  باقة أسنان الاطفال الفضية</h2>
+                <p> عرض اليوم الوطني السعودي 95
+اسنان الاطفال
+الباقة الفضية
+تشمل :
+تنظيف أسنان الاطفال من سن 6 سنوات
+تركيب الفلورايد
+
+ 
+
+متاح التقسيط علي
+تابي | تمارا
+
+تبدأ العروض من 10 سبتمبر وحتي 30 سبتمبر
+تطبق الشروط والأحكام</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rheumatism Popup -->
+    <div id="rheumatism-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>تفاصيل باقة اسنان الأطفال الذهبية</h2>
+                <p> عرض اليوم الوطني السعودي 95
+اسنان الاطفال
+الباقة الذهبية
+تشمل :
+تنظيف أسنان الاطفال من سن 6 سنوات
+تركيب الفلورايد
+متاح التقسيط علي
+تابي | تمارا
+تبدأ العروض من 10 سبتمبر وحتي 30 سبتمبر
+تطبق الشروط والأحكام
+
+</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liver Popup -->
+    <div id="liver-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>باقة تنظيف اسنان + حشو ليزر   </h2>
+                <p>عرض اليوم الوطني السعودي 95
+باقة التنظيف مع الحشو
+تشمل :
+كشفية
+تنظيف أسنان
+حشوة  واحدة ليزر
+
+تبدأ العروض من 10 سبتمبر وحتي 30 سبتمبر
+تطبق الشروط والأحكام</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- General Health Popup -->
+    <div id="general-health-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>   باقة تقويم الاسنان</h2>
+                <p> عرض اليوم الوطني السعودي 95
+باقة  تقويم الاسنان
+تشمل :
+كشفية
+اشعة بانوراما او سيفالوا
+تعيين المقاسات المناسبة
+تركيب التقويم ( تقويم امريكي )
+خطة علاجية
+خصم  اضافي 20% علي الزيارة التالية ( صالحة لمدة 3 شهور بعد التركيب )
+
+تقسيط الباقة و الدفعات على
+تابي / تمارا
+
+تبدأ العروض من 10 سبتمبر وحتي 30 سبتمبر
+تطبق الشروط والأحكام</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vitamins Popup -->
+    <div id="vitamins-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>باقة تقويم الاسنان شفاف</h2>
+                <p>عرض اليوم الوطني السعودي 95
+باقة  تقويم الاسنان
+تشمل :
+كشفية
+اشعة بانوراما او سيفالوا
+تعيين المقاسات المناسبة
+تركيب التقويم ( تقويم امريكي )
+خطة علاجية
+خصم  اضافي 20% علي الزيارة التالية ( صالحة لمدة 3 شهور بعد التركيب )
+
+متاح تقسيط الباقة و الدفعات على
+تابي / تمارا
+
+تبدأ العروض من 10 سبتمبر وحتي 30 سبتمبر
+تطبق الشروط والأحكام</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thyroid Popup -->
+    <div id="thyroid-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>باقة تنظيف الأسنان</h2>
+                <p>عرض اليوم الوطني السعودي 95
+باقة التنظيف
+تشمل :
+كشفية
+تنظيف أسنان</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bone Popup -->
+    <div id="bone-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>تفاصيل باقة صحة العظام</h2>
+                <p>-	كشفية عظام
+-	فحص فيتامين د 
+-	فحص كالسيوم
+-	فحص انزيم الفوسفاتيز القلوي alp 
+-	فحص الفوسفور
+-	فحص هرمون الغدة الجار درقية pth
+-	حمض اليوريك – النقرس </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heart Popup -->
+    <div id="heart-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>تفاصيل باقة  صحة البروستاتا</h2>
+                <p>-	كشف المسالك البولية
+-	هرمون البروستاتا الكلي
+-	فحص صورة دم كاملة
+-	فحص البروستاتا الحر
+-	فحص بول كامل
+-	قياس اندفاع البول
+-	اجراء سونار</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diabetes Popup -->
+    <div id="diabetes-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>تفاصيل باقة السكري</h2>
+                <p>-	الكشفية
+-	سكر صائم
+-	سكر فاطر
+-	تحليل بول كامل
+-	سكر تراكمي
+-	صورة دم CBC 
+-	يوريا
+-	كرياتنين
+</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Popup for Booking Form -->
+    <div id="booking-popup" class="offer-popup-overlay">
+        <div class="offer-popup-content">
+            <span class="popup-close-btn">&times;</span>
+            <div class="popup-inner-content">
+                <h2>حجز موعد</h2>
+                <p>الرجاء تعبئة بياناتك وسنقوم بالتواصل معك لتأكيد الحجز.</p>
+                <form id="booking-form" class="popup-form">
+                    <input type="hidden" name="offerName" id="offerName">
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل:</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">رقم الجوال:</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required>
+                    </div>
+                    <button type="submit">إرسال</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const BOOKING_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwSLk1i_TnI8gkfH2tJPL8iGj1IDPRmaWyJR8SGO0SSDioTLxV3z8HlLb0xlsUAKkSX/exec'; // **IMPORTANT**: Replace with your URL
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const detailsButtons = document.querySelectorAll('.btn-details');
+            const reserveButtons = document.querySelectorAll('.btn-reserve');
+            const closeButtons = document.querySelectorAll('.popup-close-btn');
+            const popups = document.querySelectorAll('.offer-popup-overlay');
+            const bookingForm = document.getElementById('booking-form');
+            const offerNameInput = document.getElementById('offerName');
+
+            // --- Handle Details Popups ---
+            detailsButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const popupId = button.getAttribute('data-popup-id');
+                    const popup = document.getElementById(popupId);
+                    if (popup) {
+                        popup.style.display = 'flex';
+                    }
+                });
+            });
+
+            // --- Handle Reserve Buttons and Booking Popup ---
+            reserveButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const offerName = button.getAttribute('data-offer-name');
+                    offerNameInput.value = offerName;
+                    document.getElementById('booking-popup').style.display = 'flex';
+                });
+            });
+
+            // --- Handle Form Submission ---
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(bookingForm);
+                const data = Object.fromEntries(formData.entries());
+
+                const submitButton = bookingForm.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                submitButton.textContent = '...جاري الإرسال';
+
+                try {
+                    const response = await fetch(BOOKING_SHEET_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Required for Google Apps Script
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    });
+                    
+                    // Since mode is 'no-cors', we can't check response status directly.
+                    // We assume success and proceed.
+                    alert('تم إرسال بياناتك بنجاح! سيتم تحويلك إلى واتساب الآن.');
+                    window.location.href = `https://wa.me/966536139693?text=مرحباً، أود حجز ${encodeURIComponent(data.offerName)}. اسمي: ${encodeURIComponent(data.fullName)} ورقم جوالي: ${encodeURIComponent(data.phoneNumber)}`;
+                
+                } catch (error) {
+                    console.error('Error submitting form:', error);
+                    alert('عفواً، حدث خطأ أثناء إرسال البيانات. الرجاء المحاولة لاحقاً.');
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'إرسال';
+                }
+            });
+
+            // --- Handle Closing Popups ---
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    button.closest('.offer-popup-overlay').style.display = 'none';
+                });
+            });
+
+            popups.forEach(popup => {
+                popup.addEventListener('click', (event) => {
+                    if (event.target === popup) {
+                        popup.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
